@@ -170,6 +170,10 @@ export default function DashboardTab({ base, states, setState }) {
     const lockedActual = val(states, `${base}.status.security_locked`, false);
     const charging = val(states, `${base}.status.charging_active`, false);
     const remainMin = val(states, `${base}.status.charging_remain_min`, 0);
+    const finishTime =
+        remainMin > 0
+            ? `${new Date(Date.now() + remainMin * 60000).toLocaleTimeString(I18n.getLanguage(), { hour: '2-digit', minute: '2-digit' })}${I18n.getLanguage() === 'de' ? ' Uhr' : ''}`
+            : '';
     const acOnActual = val(states, `${base}.status.ac_on`, false);
     const carType = val(states, `${base}.info.model`, '');
     const can = (feature) => hasCapability(carType, feature);
@@ -305,7 +309,7 @@ export default function DashboardTab({ base, states, setState }) {
                     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 2.5 }}>
                         <Chip icon={locked ? <LockIcon /> : <LockOpenIcon />} label={locked ? I18n.t('Locked') : I18n.t('Unlocked')}
                             sx={{ bgcolor: 'var(--lm-surface)', border: '1px solid var(--lm-line)', '& .MuiChip-icon': { fontSize: 18, color: 'var(--lm-text)' } }} />
-                        {charging && <Chip label={`${I18n.t('CHARGING')} · ${remainMin} min`} sx={{ bgcolor: 'var(--lm-soft)', textTransform: 'capitalize' }} />}
+                        {charging && <Chip label={`${I18n.t('CHARGING')} · ${remainMin} min${finishTime ? ` (${finishTime})` : ''}`} sx={{ bgcolor: 'var(--lm-soft)', textTransform: 'capitalize' }} />}
                         {acOn && <Chip label={I18n.t('CLIMATE')} sx={{ bgcolor: 'var(--lm-soft)', textTransform: 'capitalize' }} />}
                         {doorOpen && <Chip label={I18n.t('DOOR OPEN')} sx={{ bgcolor: 'color-mix(in srgb, var(--lm-warn) 18%, transparent)', textTransform: 'capitalize' }} />}
                         {outdoor !== '—' && <Chip label={`${outdoor} °C`} sx={{ bgcolor: 'var(--lm-surface)', border: '1px solid var(--lm-line)' }} />}
