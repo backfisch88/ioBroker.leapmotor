@@ -1319,6 +1319,8 @@ class LeapmotorAdapter extends utils.Adapter {
                 driveKwh,
                 regenKwh,
                 lastPowerSample,
+                lastMoveMs: isMoving ? Date.now() : prev.lastMoveMs,
+                lastMoveVehicleMs: isMoving && vehicleTimeMs ? vehicleTimeMs : prev.lastMoveVehicleMs,
             };
         }
         const lockCycleComplete = sawUnlockAfterMoving && locked === true;
@@ -1364,6 +1366,8 @@ class LeapmotorAdapter extends utils.Adapter {
                 pendingEndSince: null,
                 hasMoved: true,
                 sawUnlockAfterMoving: false,
+                lastMoveMs: Date.now(),
+                lastMoveVehicleMs: vehicleTimeMs || null,
                 startLat: latitude ?? null,
                 startLon: longitude ?? null,
                 tempMin: outdoorTemp ?? null,
@@ -1414,14 +1418,21 @@ class LeapmotorAdapter extends utils.Adapter {
                     sawUnlockAfterMoving,
                 };
             }
-            if (!definitelyStopped && Date.now() - this._tripStates[vin].pendingEndSince < TRIP_END_GRACE_MS) {
+            // The grace period counts from the last real movement, not from the
+            // first poll that looked stopped: the ignition can stay on for minutes
+            // after parking, and waiting a full 10 more minutes then delayed the
+            // trip end by up to 17 minutes.
+            const graceFromMs = this._tripStates[vin].lastMoveMs || this._tripStates[vin].pendingEndSince;
+            if (!definitelyStopped && Date.now() - graceFromMs < TRIP_END_GRACE_MS) {
                 // Still within the grace period - keep waiting, trip stays open.
                 this._lastKnownMileage[vin] = { mileage: totalMileage, ts: Date.now() };
                 return;
             }
             const km = Math.max(0, totalMileage - (prev.startMileage ?? totalMileage));
             const accurateEndTimeMs =
-                this._tripStates[vin].pendingEndVehicleTime || this._tripStates[vin].pendingEndSince;
+                this._tripStates[vin].lastMoveVehicleMs ||
+                this._tripStates[vin].pendingEndVehicleTime ||
+                this._tripStates[vin].pendingEndSince;
             const durationMin = Math.round((accurateEndTimeMs - (prev.startTime ?? accurateEndTimeMs)) / 60000);
             const socUsed = prev.startSoc != null && soc != null ? Math.max(0, prev.startSoc - soc) : null;
             if (km >= 0.5) {
