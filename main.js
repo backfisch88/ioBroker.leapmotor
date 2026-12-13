@@ -2469,6 +2469,7 @@ class LeapmotorAdapter extends utils.Adapter {
                 'indicator',
                 '',
             ],
+            ['status.charging_power_kw', 'Charging Power', 'number', 'value.power', 'kW'],
             ['status.charging_remain_min', 'Charge Time Remaining', 'number', 'value', 'min'],
             ['status.charging_plugged', 'Cable Connected', 'boolean', 'indicator', ''],
             ['status.dc_fast_charge', 'DC Fast Charging', 'boolean', 'indicator', ''],
@@ -4470,6 +4471,19 @@ class LeapmotorAdapter extends utils.Adapter {
                 ? isActuallyCharging(s.chargeState, s.gearStatus, s.speed, s.bcmKeyPositionOn3)
                 : null,
         );
+        // Power at the battery while charging (|V x I|); 0 when not charging.
+        // It is the DC side, so it is a bit below the wallbox figure
+        // (on-board charger losses).
+        const isCharging =
+            s.chargeState != null && isActuallyCharging(s.chargeState, s.gearStatus, s.speed, s.bcmKeyPositionOn3);
+        if (s.chargeState != null) {
+            await set(
+                'status.charging_power_kw',
+                isCharging && s.batteryCurrent != null && s.batteryVoltage != null
+                    ? Math.round((Math.abs(s.batteryCurrent * s.batteryVoltage) / 1000) * 10) / 10
+                    : 0,
+            );
+        }
         await set('status.charging_state', s.chargeState);
         await set('status.charging_soc_limit', s.chargesocSetting);
         // Community-documented signal 48 (2026-09) - the vehicle's OWN

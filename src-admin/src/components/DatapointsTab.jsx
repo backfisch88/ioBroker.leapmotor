@@ -10,7 +10,7 @@ import { isKnownUnavailable } from '../vehicleCapabilities';
 const GROUPS = {
     'Battery': ['battery_soc', 'battery_current', 'battery_voltage', 'battery_energy_kwh', 'temp_battery_min'],
     'Range & Consumption': ['range_km', 'range_miles', 'mileage_total'],
-    'Charging': ['charging_active', 'charging_state', 'charging_soc_limit', 'charging_remain_min', 'charging_plugged', 'dc_fast_charge', 'charge_time_setting'],
+    'Charging': ['charging_active', 'charging_state', 'charging_power_kw', 'charging_soc_limit', 'charging_remain_min', 'charging_plugged', 'dc_fast_charge', 'charge_time_setting'],
     'Climate': ['ac_on', 'ac_temp', 'ac_fan_speed', 'ac_fan_speed_setting', 'ac_wind_direction', 'ac_recirculate', 'ac_cooling_heating', 'ptc_state', 'ptc_power'],
     'Driving': ['drive_speed', 'drive_parked', 'gear', 'key_position'],
     'Safety & Doors': ['security_locked', 'door_ctrl_allow', 'door_driver', 'door_front_right', 'door_rear_left', 'door_rear_right', 'door_trunk'],
