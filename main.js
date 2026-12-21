@@ -2508,6 +2508,7 @@ class LeapmotorAdapter extends utils.Adapter {
             ['status.window_rl_open', 'Rear Left Window Open', 'boolean', 'indicator', ''],
             ['status.window_rr_open', 'Rear Right Window Open', 'boolean', 'indicator', ''],
             ['status.sun_shade', 'Sun Shade', 'number', 'value', ''],
+            ['status.steering_wheel_heat', 'Steering Wheel Heat', 'boolean', 'indicator', ''],
             // Tires
             ['status.tire_fl', 'Tire Pressure FL', 'number', 'value', 'bar'],
             ['status.tire_fr', 'Tire Pressure FR', 'number', 'value', 'bar'],
@@ -4569,6 +4570,11 @@ class LeapmotorAdapter extends utils.Adapter {
             this.log.debug(`Prepare-to-drive check error: ${e}`);
         }
         await set('status.sun_shade', s.sunShade);
+        // Steering-wheel heating: only A10/B03X are known to report it in signal 1816.
+        const swhType = String(this.vehicles.find(v => v.vin === vin)?.carType || '').toUpperCase();
+        if ((swhType === 'A10' || swhType === 'B03X') && s.steeringWheelHeatLevel != null) {
+            await setBool('status.steering_wheel_heat', Number(s.steeringWheelHeatLevel) > 0);
+        }
         // Tires
         await set('status.tire_fl', tire(s.leftFrontTirePressure));
         await set('status.tire_fr', tire(s.rightFrontTirePressure));
