@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "leapmotor",
-        "version": "0.9.1",
+        "version": "0.9.2",
         "news": {
+            "0.9.2": {
+                "en": "New: B03X / A10 supported. New: charging power in kW and expected finish time in the dashboard charging chip. Fix: trip end is now detected from the last movement.",
+                "de": "Neu: B03X / A10 werden unterstützt. Neu: Ladeleistung in kW und voraussichtliche Fertigzeit im Lade-Chip des Dashboards. Fix: Fahrtende wird jetzt ab der letzten Bewegung erkannt.",
+                "es": "Nuevo: compatibilidad con B03X / A10. Nuevo: potencia de carga en kW y hora prevista de finalización en el chip de carga del panel. Corrección: el fin del viaje se detecta ahora a partir del último movimiento.",
+                "fr": "Nouveau : prise en charge du B03X / A10. Nouveau : puissance de charge en kW et heure de fin prévue dans la pastille de charge du tableau de bord. Correction : la fin du trajet est désormais détectée à partir du dernier mouvement.",
+                "it": "Novità: supporto per B03X / A10. Novità: potenza di ricarica in kW e ora di fine prevista nel chip di ricarica della dashboard. Correzione: la fine del viaggio viene ora rilevata dall'ultimo movimento.",
+                "nl": "Nieuw: ondersteuning voor B03X / A10. Nieuw: laadvermogen in kW en verwachte eindtijd in de laadchip van het dashboard. Oplossing: het einde van een rit wordt nu bepaald vanaf de laatste beweging.",
+                "pl": "Nowość: obsługa B03X / A10. Nowość: moc ładowania w kW i przewidywana godzina zakończenia w chipie ładowania na pulpicie. Poprawka: koniec przejazdu jest teraz wykrywany od ostatniego ruchu.",
+                "pt": "Novo: suporte para B03X / A10. Novo: potência de carregamento em kW e hora prevista de conclusão no chip de carregamento do painel. Correção: o fim da viagem é agora detetado a partir do último movimento.",
+                "ru": "Новое: поддержка B03X / A10. Новое: мощность зарядки в кВт и ожидаемое время окончания в чипе зарядки на панели. Исправление: окончание поездки теперь определяется по последнему движению.",
+                "uk": "Нове: підтримка B03X / A10. Нове: потужність заряджання в кВт і очікуваний час завершення в чипі заряджання на панелі. Виправлення: завершення поїздки тепер визначається за останнім рухом.",
+                "zh-cn": "新增：支持 B03X / A10。新增：仪表板充电标签显示充电功率（kW）和预计完成时间。修复：现在根据最后一次移动检测行程结束。"
+            },
             "0.9.1": {
                 "en": "Breaking: the app certificate is no longer bundled. Paste app.crt and app.key into the adapter settings (see README). Fix: switching the car on while charging no longer ends the charging session early (no false 'charging finished' message).",
                 "de": "Breaking: Das App-Zertifikat wird nicht mehr mitgeliefert. app.crt und app.key in den Adapter-Einstellungen eintragen (siehe README). Fix: Einschalten des Autos während des Ladens beendet die Ladesitzung nicht mehr vorzeitig (keine falsche Lade-beendet-Meldung).",
