@@ -189,6 +189,7 @@ Which comfort commands actually appear depends on the detected vehicle model —
 
 ### 0.9.2 (2026-12-21)
 - (backfisch88) New: B03X / A10 supported (C10 status endpoint, confirmed, #109)
+- (backfisch88) New: steering wheel heating state (`status.steering_wheel_heat`) for A10 / B03X
 - (backfisch88) New: charging power in kW (`status.charging_power_kw`), shown in the dashboard charging chip
 - (backfisch88) New: charging chip shows the expected finish time
 - (backfisch88) Fix: trip end grace period counts from the last movement, trip end time = last movement
